@@ -232,7 +232,7 @@ function odyssee_sanitize_data_urls_recursive( $data ) {
 
 function odyssee_scripts() {
     
-    $theme_version = '26.11.06';
+    $theme_version = '26.12.0';
 
     wp_enqueue_style( 'odyssee-style', get_template_directory_uri() . '/style.css', array(), $theme_version );
 
@@ -274,9 +274,6 @@ function odyssee_scripts() {
     wp_enqueue_script( 'odyssee-placeholders', get_template_directory_uri() . '/assets/js/placeholders.js', array(), $theme_version, true );
 
     wp_enqueue_script( 'odyssee-category-banners', get_template_directory_uri() . '/assets/js/category-banners.js', array(), $theme_version, true );
-
-    wp_enqueue_style( 'odyssee-cookie-banner', get_template_directory_uri() . '/assets/css/cookie-banner.css', array(), $theme_version );
-    wp_enqueue_script( 'odyssee-cookie-banner', get_template_directory_uri() . '/assets/js/cookie-banner.js', array(), $theme_version, true );
 
     if ( is_front_page() || is_home() ) {
         wp_enqueue_script( 'odyssee-orbit-hero', get_template_directory_uri() . '/assets/js/orbit-hero.js', array(), $theme_version, true );

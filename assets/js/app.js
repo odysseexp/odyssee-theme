@@ -2052,9 +2052,67 @@ document.addEventListener('DOMContentLoaded', () => {
         btnContinuar.addEventListener('click', finalizarOnboarding);
     }
 
+    initCookieBanner();
     renderTagPills();
     detectFontAwesomeAndEnableSvgFallback();
 });
+
+function initCookieBanner() {
+    const cookieBanner = document.getElementById('lgpd-cookie-banner');
+    if (!cookieBanner || cookieBanner.dataset.initialized === 'true') return;
+    cookieBanner.dataset.initialized = 'true';
+
+    const btnAccept = document.getElementById('cookie-btn-accept');
+    const btnReject = document.getElementById('cookie-btn-reject');
+
+    const getConsent = () => {
+        if (window.safeStorage) return window.safeStorage.getItem('odyssee_cookie_consent');
+        try { return localStorage.getItem('odyssee_cookie_consent'); } catch (e) { return null; }
+    };
+    const setConsent = (val) => {
+        if (window.safeStorage) { window.safeStorage.setItem('odyssee_cookie_consent', val); return; }
+        try { localStorage.setItem('odyssee_cookie_consent', val); } catch (e) { }
+    };
+
+    const initializeTracking = () => {
+        window.odysseeCookiesAccepted = true;
+        window.dispatchEvent(new Event('odyssee_cookies_accepted'));
+    };
+
+    const consent = getConsent();
+    if (!consent) {
+        setTimeout(() => {
+            cookieBanner.classList.add('show');
+        }, 800);
+    } else {
+        cookieBanner.style.display = 'none';
+        if (consent === 'accepted') {
+            initializeTracking();
+        }
+    }
+
+    const hideBanner = () => {
+        cookieBanner.classList.remove('show');
+        setTimeout(() => {
+            cookieBanner.style.display = 'none';
+        }, 600);
+    };
+
+    if (btnAccept) {
+        btnAccept.addEventListener('click', () => {
+            setConsent('accepted');
+            hideBanner();
+            initializeTracking();
+        });
+    }
+
+    if (btnReject) {
+        btnReject.addEventListener('click', () => {
+            setConsent('rejected');
+            hideBanner();
+        });
+    }
+}
 
 function initUI() {
     if (!allPosts || allPosts.length === 0) return;
